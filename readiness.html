@@ -425,7 +425,7 @@ code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospa
       <span>Free &middot; no card</span>
       <span>No obligation</span>
     </div>
-    <p class="hero-frameworks"><strong>Mapped to:</strong> NHS <em>What Good Looks Like</em> &middot; NHS England / Health Foundation AI Readiness Checklist &middot; Digital Technology Assessment Criteria (DTAC) &middot; Artificial Intelligence Playbook for the UK Government</p>
+    <p class="hero-frameworks"><strong>Framework basis:</strong> NHS England’s <em>What Good Looks Like</em> informs the NHS questions. uPull’s eight domains and scores are for self-assessment.</p>
   </div>
 </header>
 
@@ -439,10 +439,9 @@ code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospa
     <p>Most public sector AI deployments fail not because the tools are weak, but because the foundations underneath them were never checked. Governance without an owner. Data nobody has profiled. A workforce that hears about it late. This assessment surfaces those gaps before they cost you a programme.</p>
 
     <div style="background:#F4F7FA;border:1px solid var(--line);border-radius:10px;padding:16px;margin:18px 0">
-      <h3 style="margin-bottom:9px">Mapped to the frameworks your board already recognises</h3>
+      <h3 style="margin-bottom:9px">Frameworks behind this self-assessment</h3>
       <ul class="muted" style="margin:0;padding-left:19px;line-height:1.75">
         <li><strong>NHS What Good Looks Like</strong> — the seven success measures behind the Digital Maturity Assessment</li>
-        <li><strong>NHS England / Health Foundation AI Readiness Assurance Framework &amp; Checklist</strong></li>
         <li><strong>Digital Technology Assessment Criteria (DTAC)</strong> — clinical safety, data protection, technical security, interoperability, usability</li>
         <li><strong>Artificial Intelligence Playbook for the UK Government</strong> — the ten principles for safe, effective public sector AI</li>
       </ul>
@@ -526,7 +525,7 @@ code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospa
   <div class="card">
     <p class="eyebrow">Where to send it</p>
     <h2>Where should we send your report?</h2>
-    <p class="lede">Your scored report appears on screen immediately. We also email a copy to you and to our team so we can answer any questions you have about the findings.</p>
+    <p class="lede">View your results without sharing contact details, or submit the form to share your assessment with uPull.</p>
 
     <form id="lead-form" novalidate>
       <div class="two-col">
@@ -588,11 +587,12 @@ code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospa
 
       <p class="muted" style="margin-top:12px">uPull.ai is the data controller for the information you submit. We use it to produce your report and respond to your enquiry, under legitimate interests / consent. We do not sell your data. To request deletion, email <a href="mailto:support@upull.ai">support@upull.ai</a>. Do not enter patient-identifiable, commercially sensitive or otherwise confidential information in the free-text box.</p>
 
+      <button type="button" class="btn btn-ghost" id="btn-results-only">View results without sharing</button>
       <div id="lead-err" class="err hide"></div>
       <div class="btn-row">
         <button type="button" class="btn btn-ghost" id="btn-back2">Back to questions</button>
         <div class="spacer"></div>
-        <button type="submit" class="btn" id="btn-submit">See my results</button>
+        <button type="submit" class="btn" id="btn-submit">Share and see results</button>
       </div>
     </form>
   </div>
@@ -641,9 +641,11 @@ code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospa
 
   <div class="card">
     <p class="eyebrow">Scope and limitations</p>
+    <p>Next steps: <a href="https://portal.upull.ai">map a workflow</a>, <a href="https://academy.upull.ai">explore Academy learning</a> or <a href="/roi.html">estimate first-year costs and value</a>.</p>
     <h2>What this score does <em>not</em> tell you</h2>
     <p>This is a self-assessment. It is a fast, structured way to surface where your foundations are thin and to give a board a shared vocabulary. It is not a formal assurance product, does not replace a DPIA, DCB0160 clinical safety case, DTAC submission or equality impact assessment, and does not constitute legal or regulatory advice.</p>
-    <p class="muted">Framework sources: NHS England <em>What Good Looks Like</em>; NHS England / Health Foundation <em>AI Readiness Assurance Framework and Checklist</em>; NHS England <em>Digital Technology Assessment Criteria (DTAC)</em>; Government Digital Service <em>Artificial Intelligence Playbook for the UK Government</em>.</p>
+    <p>Use the results to identify gaps for local review. The uPull score is not an NHS Digital Maturity Assessment score and does not validate compliance. Healthy populations, equity outcomes and cross-system impact need separate assessment.</p>
+    <p class="muted">Framework sources: NHS England <em>What Good Looks Like</em>; NHS England <em>Digital Technology Assessment Criteria (DTAC)</em>; Government Digital Service <em>Artificial Intelligence Playbook for the UK Government</em>.</p>
   </div>
 
   <div class="cta">
@@ -740,7 +742,7 @@ const MODEL = [
     q:[
       {t:'Core operational data is accessible through a warehouse, lake or equivalent, rather than locked inside individual systems.',h:''},
       {t:'Data quality is actively measured and owned, and you know the completeness and accuracy of the datasets AI would use.',h:'Named data owners, not an informal understanding.'},
-      {t:'Your compute, network and hosting can support AI workloads without material new investment.',h:'Including cloud tenancy, egress and any on-premise inference need.'},
+      {t:'Your team has assessed the compute, network and hosting needed for planned AI workloads.',h:'Including cloud tenancy, egress and any on-premise inference need.'},
       {t:'You hold a data catalogue or dictionary with documented lineage for your key datasets.',h:'You can answer "where did this field come from" without asking one person.'}
     ],
     rec:{
@@ -757,12 +759,12 @@ const MODEL = [
     id:'gov', short:'Governance, Assurance & Risk', axis:'Governance',
     weight:1.3,
     desc:'The approval route, the register of what is already running, and what happens after go-live.',
-    src:'NHSE AI Readiness Assurance Framework · AI Playbook P2, P9',
+    src:'WGLL: Well led and Safe practice · AI Playbook P2, P5, P10',
     q:[
       {t:'There is a defined, known route for approving an AI use case before it is deployed.',h:'And people actually use it rather than routing around it.'},
       {t:'You maintain a register of AI in use, including AI features embedded inside supplier products you already own.',h:'Most organisations are running far more AI than their register shows.'},
-      {t:'Ethical, equality and data protection impact — including bias — is assessed before go-live, not after.',h:'DPIA and EQIA completed and signed off.'},
-      {t:'Post-deployment monitoring of performance, drift and harm is defined, with an explicit trigger for switching a tool off.',h:'AI Playbook Principle 9 — manage the full lifecycle.'}
+      {t:'Ethical, equality and data protection impact — including bias — is assessed before go-live, not after.',h:'Record which impact assessments apply and obtain local sign-off.'},
+      {t:'Post-deployment monitoring of performance, drift and harm is defined, with an explicit trigger for switching a tool off.',h:'AI Playbook Principle 5 covers lifecycle management.'}
     ],
     rec:{
       h:'Stand up an approval route and find your shadow AI',
@@ -784,9 +786,9 @@ const MODEL = [
       nhs:{
         desc:'Clinical risk management, DCB standards and medical device status for AI-enabled systems.',
         q:[
-          {t:'You have a named Clinical Safety Officer and apply DCB0160 to digital and AI deployments.',h:'DCB0160 applies to you as the deploying health organisation.'},
+          {t:'You have a named Clinical Safety Officer and apply DCB0160 to deployments where the standard applies.',h:'DCB0160 applies to you as the deploying health organisation.'},
           {t:'Hazard logs and clinical risk management files are produced and maintained for AI-enabled systems.',h:'Live documents, not one-off artefacts.'},
-          {t:'You check MHRA medical device / software as a medical device status before procuring an AI tool.',h:'Many clinical AI tools are regulated devices; some suppliers are unclear on this.'},
+          {t:'You check whether the intended use makes an AI tool a medical device before procurement.',h:'Many clinical AI tools are regulated devices; some suppliers are unclear on this.'},
           {t:'Clinicians are involved from problem definition onwards, not brought in at final sign-off.',h:''}
         ],
         rec:{
@@ -823,11 +825,11 @@ const MODEL = [
     id:'sec', short:'Data Protection & Cyber Security', axis:'Security',
     weight:1.2,
     desc:'Lawful basis, security certification, and control over what staff put into public AI tools.',
-    src:'DTAC data protection & technical security · AI Playbook P5',
+    src:'DTAC data protection & technical security · AI Playbook P2, P3',
     q:[
-      {t:'A DPIA is completed for AI processing, with a documented lawful basis for each use.',h:''},
+      {t:'You document the lawful basis for AI processing and complete a DPIA where required.',h:''},
       {t:'You meet your baseline security standard and require AI suppliers to evidence the same.',h:'NHS: Data Security and Protection Toolkit. Wider public sector: your equivalent assurance regime.'},
-      {t:'You hold Cyber Essentials Plus or equivalent, and require it of AI suppliers.',h:'A DTAC technical security requirement.'},
+      {t:'Your team can verify security evidence appropriate to the tool and its risk.',h:'Check the current DTAC form for the relevant evidence, where DTAC applies.'},
       {t:'Rules on what staff may enter into public or generative AI tools are published and enforced technically, not just in policy.',h:'Policy alone does not stop data leaving.'}
     ],
     rec:{
@@ -844,7 +846,7 @@ const MODEL = [
     id:'work', short:'Workforce Capability & Culture', axis:'Workforce',
     weight:1.15,
     desc:'Whether you have the skills to run AI, and whether staff trust the direction.',
-    src:'WGLL: Support workforce · AI Playbook P7',
+    src:'WGLL: Support people · AI Playbook P7, P9',
     q:[
       {t:'You have access to data science or AI engineering skills in-house or through a reliable contracted route.',h:'Reliable and available, not theoretically available.'},
       {t:'Baseline AI literacy training is available to all staff, not only technical teams.',h:''},
@@ -886,11 +888,11 @@ const MODEL = [
     id:'value', short:'Value, Adoption & Benefits', axis:'Value',
     weight:1.15,
     desc:'Whether AI is solving a defined problem with a measurable benefit — and whether people stay in control.',
-    src:'WGLL: Improve care, Empower people · AI Playbook P8',
+    src:'WGLL: Improve care and Empower citizens · AI Playbook P4, P6, P7',
     q:[
       {t:'AI use cases are selected against a clearly defined problem and a measurable benefit, rather than technology push.',h:'"We should do something with AI" is not a use case.'},
       {t:'A benefits baseline is captured before deployment and tracked afterwards.',h:'You cannot show improvement without a before.'},
-      {t:'Meaningful human control and clear escalation routes are designed into AI-supported decisions.',h:'AI Playbook Principle 8 — you have meaningful human control at the right stages.'},
+      {t:'Meaningful human control and clear escalation routes are designed into AI-supported decisions.',h:'AI Playbook Principle 4 covers meaningful human control.'},
       {t:'Service users, patients or citizens are told when AI is involved, and are involved in design.',h:'Transparency is a condition of public trust and increasingly of regulation.'}
     ],
     rec:{
@@ -1234,6 +1236,12 @@ async function send(payload){
       'or use Print / save as PDF at the bottom of the page.';
   }
 }
+
+$('btn-results-only').addEventListener('click', () => {
+  $('send-status').classList.add('hide');
+  renderResults(computeResults());
+  show('s-results');
+});
 
 $('lead-form').addEventListener('submit', async e => {
   e.preventDefault();
