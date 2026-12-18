@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Friday light read: 18 December 2026 · uPull.ai</title>
+  <meta name="robots" content="noindex, nofollow">
+  <base href="/">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      line-height: 1.6;
+    }
+    :root {
+      --primary-navy: #003087;
+      --nhs-blue: #005EB8;
+      --nhs-blue-rgb: 0,94,184;
+      --accent-orange: #ED8B00;
+      --accent-orange-hover: #c26f00;
+      --bg-light: #F8FAFC;
+      --card-bg: #ffffff;
+      --text-dark: #1E293B;
+      --text-muted: #768692;
+      --border-color: #E8EDEE;
+      --clinical: #00A499;
+      --operational: #78BE20;
+      --vendor-purple: #330072;
+      --agentic: #AE2573;
+      --ambient: #41B6E6;
+      --robotic: #DA291C;
+    }
+    header {
+      background-color: var(--primary-navy);
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 3px solid var(--nhs-blue);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+    .nav-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 0.5rem 1rem;
+    }
+    .nav-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+    .logo {
+      color: #ffffff;
+      font-size: 1.6rem;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--accent-orange); }
+    .logo-tag {
+      font-size: 0.8rem;
+      background: rgba(255,255,255,0.1);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+      color: #cbd5e1;
+    }
+
+    /* PRIMARY DROPDOWN MENU */
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-menu { display: flex; align-items: center; gap: 2px; list-style: none; margin: 0; padding: 0; }
+    .nav-item { position: relative; }
+    .nav-link-item {
+      display: flex; align-items: center; gap: 6px;
+      padding: 0.6rem 0.9rem; border-radius: 999px;
+      background: none; border: none; cursor: pointer;
+      color: #ffffff; font-size: 0.9rem; font-weight: 600; font-family: inherit;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-link-item:hover, .nav-item.open > .nav-link-item, .nav-link-item.active-tab { color: var(--accent-orange); background: rgba(255,255,255,0.08); }
+    .nav-chevron {
+      width: 7px; height: 7px;
+      border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+      transform: rotate(45deg); margin-top: -2px; transition: transform 0.2s;
+    }
+    .nav-item.open .nav-chevron { transform: rotate(-135deg); margin-top: 2px; }
+    .nav-submenu {
+      list-style: none; margin: 0; position: absolute; top: calc(100% + 10px); left: 0;
+      min-width: 230px; padding: 0.5rem; border-radius: 12px;
+      background: var(--primary-navy);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-top: 3px solid var(--nhs-blue);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+      z-index: 1100;
+    }
+    .nav-item.open > .nav-submenu, .nav-item:hover > .nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-submenu li a {
+      display: block; padding: 0.6rem 0.75rem; border-radius: 8px;
+      color: #cbd5e1; text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-submenu li a:hover { background: rgba(var(--nhs-blue-rgb),0.28); color: #ffffff; }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: #fff; margin: 4px 0; transition: 0.25s; }
+    .nav-toggle.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* NEWSLETTER ICON */
+    .nav-icon-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 50%;
+      font-size: 1.05rem; text-decoration: none;
+      background: rgba(255,255,255,0.08); transition: background 0.2s, transform 0.15s;
+    }
+    .nav-icon-btn:hover, .nav-icon-btn.active-tab { background: var(--accent-orange); transform: translateY(-1px); }
+
+    .cta-btn {
+      background-color: var(--accent-orange);
+      color: #ffffff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .cta-btn:hover {
+      background-color: var(--accent-orange-hover, #c26f00);
+      transform: translateY(-1px);
+    }
+    @media (max-width: 767px) {
+      .nav-toggle { display: block; }
+      .nav-menu {
+        display: none; position: fixed; top: 68px; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 2px;
+        background: var(--primary-navy);
+        padding: 0.9rem 1.25rem 1.4rem; border-bottom: 1px solid rgba(255,255,255,0.14);
+        max-height: calc(100vh - 68px); overflow-y: auto; z-index: 999;
+      }
+      .nav-menu.mobile-open { display: flex; }
+      .nav-link-item { width: 100%; justify-content: space-between; }
+      .nav-submenu {
+        position: static; opacity: 1; visibility: visible; transform: none;
+        display: none; box-shadow: none; background: rgba(255,255,255,0.05);
+        margin: 0.25rem 0 0.5rem;
+      }
+      .nav-item.open > .nav-submenu { display: block; }
+      .nav-item:hover > .nav-submenu { display: none; }
+      .nav-item.open:hover > .nav-submenu { display: block; }
+    }
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+    section { padding: 3rem 0; border-bottom: 1px solid var(--border-color); }
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      color: var(--primary-navy);
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 750px;
+      margin: 0 auto 2.5rem auto;
+      line-height: 1.5;
+    }
+    
+    /* Community Hub Landing */
+    .hero-banner {
+      background: linear-gradient(rgba(10, 25, 47, 0.9), rgba(10, 25, 47, 0.97)), url('https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-top: 1rem;
+      box-shadow: 0 10px 20px -3px rgba(0,0,0,0.08);
+    }
+    @media (min-width: 768px) {
+      .hero-banner { grid-template-columns: 1.2fr 0.8fr; padding: 4rem; }
+    }
+    .hero-left h1 {
+      font-size: 2.6rem;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      font-weight: 800;
+    }
+    .hero-left p {
+      opacity: 0.92;
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+    }
+    .live-status {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-left: 5px solid var(--accent-orange);
+      padding: 1.5rem;
+      border-radius: 8px;
+    }
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--accent-orange);
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+      box-shadow: 0 0 0 0 rgba(230, 95, 43, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(230, 95, 43, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(230, 95, 43, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(230, 95, 43, 0); }
+    }
+
+    /* Interactive Forum Component */
+    .forum-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 900px) {
+      .forum-container { grid-template-columns: 1fr; }
+    }
+    .forum-sidebar {
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      height: fit-content;
+    }
+    .forum-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+      color: var(--text-dark);
+      transition: all 0.2s;
+    }
+    .forum-menu-item:hover, .forum-menu-item.active-menu {
+      background: var(--bg-light);
+      color: var(--nhs-blue);
+    }
+    .forum-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .forum-post {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      transition: transform 0.2s;
+    }
+    .forum-post:hover { transform: translateY(-2px); }
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .post-user {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      object-fit: cover;
+    }
+    .user-meta { display: flex; flex-direction: column; }
+    .user-name { font-weight: 700; color: var(--primary-navy); font-size: 0.95rem; }
+    .user-role { font-size: 0.75rem; color: var(--accent-orange); font-weight: 600; text-transform: uppercase; }
+    .post-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .post-actions {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .action-btn { cursor: pointer; display: flex; align-items: center; gap: 0.4rem; }
+    .action-btn:hover { color: var(--nhs-blue); }
+
+    /* Interactive Interactive Forms */
+    .composer-box {
+      background: #ffffff;
+      border: 2px dashed var(--nhs-blue);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .composer-input {
+      width: 100%;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1rem;
+      font-size: 0.95rem;
+      resize: vertical;
+      outline: none;
+    }
+    .composer-input:focus { border-color: var(--nhs-blue); }
+    .composer-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+
+    /* Sub-communities & Vendor Grid */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .hub-card {
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    }
+    .hub-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .hub-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+    .stat-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 1.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    /* ══ VENDOR DIRECTORY ══ */
+    .vendor-card {
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+      position: relative;
+    }
+    .vendor-card-header { display: flex; align-items: center; gap: 0.75rem; }
+    .vendor-logo {
+      width: 46px; height: 46px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .vendor-name { color: var(--primary-navy); font-weight: 700; font-size: 1.05rem; }
+    .vendor-location { font-size: 0.78rem; color: var(--text-muted); }
+    .vendor-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+    .vendor-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag-pill {
+      display: inline-block; padding: 0.25rem 0.65rem; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.02em;
+    }
+    .tag-clinical { background: var(--clinical); }
+    .tag-robotic { background: var(--robotic); }
+    .tag-ambient { background: var(--ambient); }
+    .tag-agentic { background: var(--agentic); }
+    .vendor-status { font-size: 0.8rem; font-weight: 600; }
+    .vendor-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: auto; padding-top: 0.75rem; border-top: 1px dashed var(--border-color);
+    }
+
+    /* ══ TAG FILTER BAR (vendor update feed) ══ */
+    .tag-filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .tag-filter-btn {
+      padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--border-color);
+      background: #fff; color: var(--text-muted); font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .tag-filter-btn:hover { border-color: var(--nhs-blue); color: var(--nhs-blue); }
+    .tag-filter-btn.active-filter { color: #fff; border-color: transparent; }
+    .tag-filter-btn.active-filter.f-all { background: var(--primary-navy); }
+    .tag-filter-btn.active-filter.f-clinical { background: var(--clinical); }
+    .tag-filter-btn.active-filter.f-robotic { background: var(--robotic); }
+    .tag-filter-btn.active-filter.f-ambient { background: var(--ambient); }
+    .tag-filter-btn.active-filter.f-agentic { background: var(--agentic); }
+
+    /* ══ Track key (compact filter for the Vendor Directory) ══ */
+    .track-key-bar{display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; background:#fff; border:1px solid var(--border-color); border-radius:10px; padding:.6rem .9rem; margin-bottom:1.5rem;}
+    .track-key-label{font-size:.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-right:.2rem;}
+    .track-key-chip{padding:.4rem .8rem; border-radius:20px; font-size:.78rem; font-weight:700; cursor:pointer; border:2px solid var(--border-color); background:#fff; color:var(--text-muted); transition:all .2s; display:flex; align-items:center; gap:.35rem;}
+    .track-key-chip:hover{border-color:var(--nhs-blue);}
+    .track-key-chip.active{color:#fff; border-color:transparent;}
+    .track-key-chip.active[data-track="all"]{background:var(--primary-navy);}
+    .track-key-chip.active[data-track="clinical"]{background:var(--clinical);}
+    .track-key-chip.active[data-track="operational"]{background:var(--operational);}
+    .track-key-chip small{opacity:.75; font-weight:600;}
+
+    /* Academy Learning Styles */
+    .academy-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 768px) { .academy-split { grid-template-columns: 1fr 1fr; } }
+    .track-container {
+      background: white;
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+      border-top: 6px solid var(--border-color);
+    }
+    .track-container.beginner { border-top-color: var(--clinical); }
+    .track-container.advanced { border-top-color: var(--accent-orange); }
+    .syllabus-timeline {
+      margin-top: 1.5rem;
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--border-color);
+    }
+    .syllabus-step {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+    .syllabus-step::before {
+      content: '';
+      position: absolute;
+      left: calc(-1.5rem - 6px);
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .track-container.beginner .syllabus-step::before { background: var(--clinical); }
+    .track-container.advanced .syllabus-step::before { background: var(--accent-orange); }
+
+    /* Media Feed */
+    .media-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 800px) { .media-layout { grid-template-columns: 1.2fr 0.8fr; } }
+    .insight-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+    }
+    .insight-img { width: 100%; height: 200px; object-fit: cover; }
+    .insight-body { padding: 1.5rem; }
+    .podcast-row {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .play-btn {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: var(--nhs-blue);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .play-btn:hover { background: var(--primary-navy); }
+
+    footer { background: #09111e; color: #94a3b8; padding: 2rem 5%; text-align: center; font-size: 0.85rem; margin-top: 3rem; }
+    .hidden { display: none !important; }
+    @media (max-width: 640px) {
+      .nav-container { flex-direction: column; align-items: stretch; min-width: 0; }
+      .logo { align-self: flex-start; }
+      .nav-stack { width: 100%; align-items: stretch; }
+      .cta-btn { font-size: 0.8rem; padding: 0.4rem 1rem; }
+    }
+  
+    /* ═════════════════════════════════════════════════════════════
+       SHARED HEADER — black + orange, matched to index.html
+       Scoped to `header` only, so page body styling is untouched.
+       ═════════════════════════════════════════════════════════════ */
+    header{
+      background:rgba(14,14,14,.97) !important;
+      -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(255,255,255,.10) !important;
+      box-shadow:0 4px 24px rgba(0,0,0,.35) !important;
+    }
+    header .logo{color:#fff;font-size:1.6rem;font-weight:800;letter-spacing:-.5px;text-decoration:none}
+    header .logo span{color:#ED8B00}
+    header .logo:focus{outline:none}
+    header .logo:focus-visible{outline:2px solid #c26f00;outline-offset:3px;border-radius:8px}
+    header .nav-link-item{
+      color:rgba(255,255,255,.78);font-size:.92rem;font-weight:600;
+      padding:10px 16px;border-radius:999px;
+    }
+    header .nav-link-item:hover,
+    header .nav-item.open > .nav-link-item,
+    header .nav-link-item.active-tab{color:#fff;background:rgba(255,255,255,.08)}
+    header .nav-submenu{
+      background:rgba(14,14,14,.97);
+      -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,.10);
+      border-top:3px solid #ED8B00;
+      border-radius:16px;padding:10px;
+      box-shadow:0 20px 44px rgba(0,0,0,.5);
+    }
+    header .nav-submenu li a{
+      color:rgba(255,255,255,.68);border-radius:10px;padding:10px 12px;font-size:.85rem;
+    }
+    header .nav-submenu li a:hover{background:rgba(237,139,0,.22);color:#fff}
+    header .nav-icon-btn{
+      width:38px;height:38px;font-size:1.1rem;
+      background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    }
+    header .nav-icon-btn:hover,
+    header .nav-icon-btn.active-tab{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.32);transform:none}
+    /* header CTA: near-black on orange — white on #ED8B00 is only 2.5:1 (WCAG AA needs 4.5:1) */
+    header .cta-btn,header .nav-btn{
+      padding:11px 22px;border-radius:999px;
+      background:#ED8B00;color:#0E0E0E;font-weight:800;font-size:.9rem;
+      border:none;white-space:nowrap;
+    }
+    header .cta-btn:hover,header .nav-btn:hover{background:#c26f00;color:#fff;transform:none}
+    header .nav-toggle span{background:#fff}
+    @media (max-width:900px){
+      header .nav-menu{
+        background:rgba(14,14,14,.98);
+        -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+        border-bottom:1px solid rgba(255,255,255,.10);
+      }
+      header .nav-submenu{background:rgba(255,255,255,.04);box-shadow:none;border-radius:10px}
+    }
+  
+    /* <nav aria-label="Primary"> wraps the menu on this page; keep it a flex row
+       so the newsletter icon sits inline with the menu, as on every other page */
+    header .nav-right > nav{display:flex;align-items:center;gap:18px}
+  
+    /* ══ BLOG FEED (auto-populated from the weekly newsletter) ══ */
+    .blog-head{display:flex;align-items:flex-end;justify-content:space-between;
+      gap:1.5rem;flex-wrap:wrap;margin-bottom:1.75rem}
+    .blog-title{color:var(--text-dark);font-size:1.6rem;font-weight:800;letter-spacing:-.5px;margin:0 0 .35rem}
+    .blog-sub{color:var(--text-muted);font-size:.92rem;margin:0;max-width:62ch}
+    .blog-head-cta{flex-shrink:0}
+    .blog-card.blog-later{display:none}
+    .blog-filters{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin:0 0 1.25rem}
+    .blog-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+    .blog-chip{background:#fff;border:1.5px solid var(--border-color);color:var(--text-dark);border-radius:999px;padding:.4rem .9rem;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+    .blog-chip:hover{border-color:var(--accent-orange)}
+    .blog-chip.active{background:var(--primary-navy);border-color:var(--primary-navy);color:#fff}
+    .blog-chip:focus-visible,.blog-month select:focus-visible{outline:2px solid var(--accent-orange);outline-offset:2px}
+    .blog-month{font-size:.82rem;font-weight:700;color:var(--text-dark);display:flex;align-items:center;gap:.5rem}
+    .blog-month select{font:inherit;font-weight:600;padding:.4rem .6rem;border:1.5px solid var(--border-color);border-radius:6px;background:#fff;color:var(--text-dark)}
+    .blog-count{font-size:.82rem;color:var(--text-muted);margin-left:auto}
+    .blog-empty{color:var(--text-muted);padding:1rem 0}
+    .blog-card.blog-hidden{display:none}
+    .blog-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}
+    @media(min-width:640px){.blog-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1000px){.blog-grid{grid-template-columns:repeat(3,1fr)}}
+    .blog-card{background:#fff;border:1px solid var(--border-color);border-radius:8px;
+      overflow:hidden;display:flex;flex-direction:column;
+      transition:transform .15s ease, box-shadow .15s ease;text-decoration:none;color:inherit}
+    .blog-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(9,17,30,.18)}
+    .blog-card:focus-visible{outline:2px solid var(--accent-orange);outline-offset:2px}
+    .blog-accent{height:4px;width:100%}
+    .blog-body{padding:1.35rem;display:flex;flex-direction:column;flex:1}
+    .blog-cat{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+    .blog-card h4{color:var(--text-dark);font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin:0 0 .55rem;line-height:1.3}
+    .blog-card p{color:var(--text-muted);font-size:.88rem;margin:0 0 1rem;flex:1}
+    .blog-meta{display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+      font-size:.78rem;color:var(--text-muted);border-top:1px solid var(--border-color);padding-top:.85rem}
+    .blog-read{color:#b45309;font-weight:700;white-space:nowrap}
+    .blog-more-wrap{text-align:center;margin-top:1.75rem}
+    .blog-more{background:none;border:1.5px solid var(--border-color);color:var(--text-dark);
+      padding:.7rem 1.5rem;border-radius:999px;font-weight:700;font-size:.88rem;cursor:pointer;
+      font-family:inherit;transition:.2s}
+    .blog-more:hover{border-color:var(--accent-orange);color:#b45309}
+    .blog-more.hidden{display:none}
+    .post-actions button.action-btn { border:0; background:none; padding:0; font:inherit; color:inherit; }
+    .post-actions button.action-btn:disabled { opacity:.6; cursor:default; }
+    .post-actions button.action-btn:focus-visible { outline:2px solid var(--clinical); outline-offset:4px; }
+    .post-user .user-avatar { display:flex; align-items:center; justify-content:center; font-weight:bold; }
+    .community-account { display:flex; align-items:center; justify-content:space-between; gap:1rem; width:100%; flex-wrap:wrap; }
+    .community-account strong { color:var(--primary-navy); font-size:1rem; }
+    .community-account p { margin:.3rem 0 0; color:var(--text-muted); font-size:.86rem; }
+    .community-account-mark { display:grid; place-items:center; border-radius:50%; width:30px; height:30px; background:var(--primary-navy); color:white; font-weight:800; }
+    .community-publishing { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:1.5rem; align-items:start; }
+    .community-publishing .composer-box { margin-bottom:0; min-width:0; }
+    .community-account-column { min-width:0; }
+    .community-account-column > .posting-rules { margin:1rem 0 0; background:#fff; }
+    .community-auth-card { padding:1.5rem; background:#fff; border:1px solid var(--border-color); border-radius:8px; min-width:0; }
+    .community-auth-card h3 { margin:0 0 1rem; color:var(--primary-navy); font-size:1.08rem; }
+    .community-auth-card .community-account { flex-direction:column; align-items:stretch; gap:1rem; }
+    .community-auth-card .cta-btn { display:block; text-align:center; white-space:normal; }
+    .community-signed-in { flex-direction:column; align-items:flex-start; gap:1rem; }
+    .community-signed-in p { font-size:.86rem; color:var(--text-muted); margin:0; }
+    .community-account-person { display:flex; align-items:center; gap:.6rem; font-size:.9rem; font-weight:700; overflow-wrap:anywhere; }
+    .community-signout { background:none; border:0; padding:0; color:var(--text-muted); font:inherit; font-size:.82rem; text-align:left; text-decoration:underline; cursor:pointer; }
+    .composer-label { display:block; margin:.9rem 0 .4rem; font-size:.85rem; font-weight:700; color:var(--primary-navy); }
+    .composer-rules-note { color:var(--text-muted); font-size:.78rem; line-height:1.5; margin:.6rem 0 0; }
+    .community-publishing .composer-footer { gap:.75rem; flex-wrap:wrap; justify-content:flex-end; }
+    .posting-rules { margin:.9rem 0; border:1px solid var(--border-color); border-radius:6px; background:#f7f9fc; }
+    .posting-rules summary { padding:.8rem; cursor:pointer; color:var(--primary-navy); font-size:.86rem; font-weight:750; }
+    .posting-rules summary span { display:block; font-size:.75rem; font-weight:400; color:var(--text-muted); margin:.2rem 0 0 1rem; }
+    .posting-rules summary:focus-visible { outline:2px solid var(--nhs-blue); outline-offset:3px; }
+    .posting-rules-body { padding:0 1rem 1rem; font-size:.86rem; line-height:1.65; overflow-wrap:anywhere; }
+    .posting-rules-body ol { padding-left:1.3rem; }
+    .posting-rules-body li { margin:.8rem 0; }
+    .posting-rules-body li > strong { color:var(--primary-navy); }
+    .posting-rules-version { font-size:.76rem; color:var(--text-muted); border-top:1px solid var(--border-color); padding-top:.8rem; margin-bottom:0; }
+    .posting-rules-body a, .post-actions a { color:var(--nhs-blue); text-decoration:underline; }
+    .forum-post, #forum { scroll-margin-top:100px; }
+    @media (max-width:760px) {
+      .community-publishing { grid-template-columns:1fr; }
+      .community-account-column { order:-1; }
+      .community-publishing .composer-box, .community-auth-card { padding:1rem; }
+    }
+    .forum-replies { margin-top:1rem; border-top:1px solid var(--border-color); padding-top:1rem; }
+    .forum-replies[hidden], [hidden] { display:none !important; }
+    .forum-replies textarea { width:100%; min-height:85px; font:inherit; padding:.7rem; border:1px solid var(--border-color); border-radius:6px; }
+    .forum-replies button { margin:.5rem .5rem .5rem 0; }
+    .post-actions { flex-wrap:wrap; }
+    /* ══ BLOG COMMENTS (added 4 Nov 2026): held as pending until an admin approves ══ */
+    .bc-wrap{margin-top:2.5rem;background:#fff;border:1px solid var(--border-color);border-radius:8px;padding:1.5rem}
+    .bc-wrap h3{color:var(--text-dark);font-size:1.25rem;font-weight:800;margin:0 0 .35rem}
+    .bc-sub{color:var(--text-muted);font-size:.9rem;margin:0 0 1.1rem;max-width:70ch}
+    .bc-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+    .bc-row label{font-size:.85rem;font-weight:700;color:var(--text-dark)}
+    .bc-select{padding:.45rem .6rem;border:1.5px solid var(--border-color);border-radius:6px;font-size:.88rem;max-width:100%;min-width:0;flex:1 1 280px}
+    .bc-text{width:100%;box-sizing:border-box;padding:.7rem;border:1.5px solid var(--border-color);border-radius:6px;font:inherit;font-size:.92rem;min-height:90px;resize:vertical}
+    .bc-foot{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-top:.6rem}
+    .bc-note{font-size:.8rem;color:var(--text-muted);max-width:60ch}
+    .bc-status{font-size:.85rem;font-weight:700;margin-top:.6rem;min-height:1.2em}
+    .bc-list{margin-top:1.25rem;display:flex;flex-direction:column;gap:.75rem}
+    .bc-item{border-top:1px solid var(--border-color);padding-top:.75rem}
+    .bc-meta{font-size:.78rem;color:var(--text-muted);margin-bottom:.25rem}
+    .bc-meta b{color:var(--text-dark)}
+    .bc-body{font-size:.92rem;color:var(--text-dark);white-space:pre-wrap;word-wrap:break-word}
+    .bc-admin{margin-top:1.75rem;border:1.5px dashed #b45309;border-radius:8px;padding:1rem}
+    .bc-admin h4{margin:0 0 .5rem;color:#b45309;font-size:.95rem}
+    .bc-actions{display:flex;gap:.5rem;margin-top:.4rem}
+    .bc-btn{background:none;border:1.5px solid var(--border-color);border-radius:6px;padding:.3rem .75rem;font-weight:700;font-size:.8rem;cursor:pointer}
+    .bc-btn.ok{border-color:#15803d;color:#15803d}.bc-btn.no{border-color:#b91c1c;color:#b91c1c}
+  </style>
+
+<style id="upull-brand-font">
+/* uPull.ai brand font (brand guide: Arial). Added 4 Nov 2026 so every page matches. */
+*:not(code):not(pre):not(kbd):not(samp):not(code *):not(pre *){font-family:Arial,Helvetica,sans-serif !important}
+code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace !important}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="index.html" class="logo" aria-label="uPull.ai home">uPull<span>.ai</span></a>
+    <div class="nav-stack">
+    <div class="nav-right">
+      <nav aria-label="Primary">
+      <ul class="nav-menu" id="navMenu">
+
+        <!-- 1. STRATEGIC CORE -->
+        <li class="nav-item">
+          <button class="nav-link-item" aria-haspopup="true" aria-expanded="false" onclick="toggleSubmenu(this)">
+            Strategic Core <span class="nav-chevron" aria-hidden="true"></span>
+          </button>
+          <ul class="nav-submenu">
+            <li><a href="index.html#problem">Challenge</a></li>
+            <li><a href="index.html#approach">Model</a></li>
+            <li><a href="index.html#results">Results</a></li>
+            <li><a href="faqs.html#leadership">Leadership</a></li>
+          </ul>
+        </li>
+
+        <!-- 2. COMMUNITY (this page) -->
+        <li class="nav-item">
+          <button class="nav-link-item active-tab" aria-haspopup="true" aria-expanded="false" onclick="toggleSubmenu(this)">
+            Community <span class="nav-chevron" aria-hidden="true"></span>
+          </button>
+          <ul class="nav-submenu">
+            <li><a href="community.html">Forum</a></li>
+            <li><a href="https://academy.upull.ai/">uPull.ai Academy</a></li>
+            <li><a href="https://upull.ai/faqs.html#cases">Case Studies</a></li>
+            <li><a href="readiness.html">AI Readiness</a></li>
+          </ul>
+        </li>
+
+        <!-- 3. FAQS -->
+        <li class="nav-item">
+          <button class="nav-link-item" aria-haspopup="true" aria-expanded="false" onclick="toggleSubmenu(this)">
+            FAQs <span class="nav-chevron" aria-hidden="true"></span>
+          </button>
+          <ul class="nav-submenu">
+            <li><a href="faqs.html#about">About uPull.ai</a></li>
+            <li><a href="faqs.html#pilot">Pilot &amp; ROI</a></li>
+            <li><a href="faqs.html#workflows">Workflow Delivery</a></li>
+            <li><a href="faqs.html#governance">Safety &amp; Governance</a></li>
+            <li><a href="faqs.html#gdpr">GDPR &amp; Compliance</a></li>
+            <li><a href="faqs.html#cases">Case Studies &amp; Evidence</a></li>
+            <li><a href="faqs.html#commercial">Commercial &amp; Next Steps</a></li>
+          </ul>
+        </li>
+
+        <!-- 4. PRICING -->
+        <li class="nav-item">
+          <a class="nav-link-item" href="pricing.html" style="text-decoration:none">Pricing</a>
+        </li>
+
+      </ul>
+      <!-- 5. NEWSLETTER -->
+      <a href="news.html" class="nav-icon-btn" aria-label="uPull.ai Weekly newsletter" title="uPull.ai Weekly newsletter">📰</a>
+      </nav>
+      <!-- JOIN THE WAITLIST -->
+     <a href="index.html#cta" class="cta-btn">Join the waitlist</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    </div>
+  </div>
+</header>
+
+<div class="draft-banner" role="note" style="background:#fff4d6;border:2px solid #b45309;padding:.9rem 1.1rem;margin:1rem auto;max-width:760px;border-radius:8px;font-size:.92rem"><strong>DRAFT. NOT PUBLISHED. Do not link or share.</strong> Approval: Suki Panesar, email of 11 December 2026, &quot;No concerns on any blogs&quot; (logged as D-191). Eleanor to confirm the route before publication. Alex publishes after the checks in the draft pull request are complete.</div>
+<main class="light-read" style="max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;line-height:1.6;overflow-wrap:anywhere"><p style="font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#41B6E6">FRIDAY LIGHT READ · Learn more about AI · About a 4 minute read</p>
+<h1>Ambient AI Drafts the Note, But a Clinician Still Has to Check It: What One NHS Evaluation Found, in Plain English</h1>
+<p>Welcome to this week's Friday light read, a short piece for anyone curious about AI in the NHS. No specialist knowledge needed. Grab a cuppa.</p>
+<h2>The big idea in one line</h2>
+<p>Ambient voice technology can draft a clinical note while a consultation happens, but a clinician must still check it. The one detailed public evaluation we looked at is early and largely self reported. <sup class="ref">[1]</sup><sup class="ref">[3]</sup></p>
+<h2>What it is</h2>
+<p>Ambient voice technology (AVT) captures speech and creates a transcript and a draft note or letter. The transcript is speech turned into text. The draft is a proposed clinical record. A clinician must review and approve it before it enters the patient record.</p>
+<p>Kingston and Richmond NHS Foundation Trust says clinicians remain fully responsible for all clinical documentation. <sup class="ref">[1]</sup></p>
+<h2>What one Trust says</h2>
+<p>Kingston and Richmond began its AVT rollout in July 2026. The Trust says it trialled the technology in 10 specialties, and describes time savings and more efficient documentation. It gives no quantified local outcome. It also says audio is deleted after transcription and patients can opt out. <sup class="ref">[1]</sup><sup class="ref">[2]</sup></p>
+<h2>What an Oxford evaluation found</h2>
+<p>This is context, not a result for Kingston and Richmond. TheHill and Oxford University Hospitals published a February 2026 report on four AVT solutions. It was a service evaluation, not a research study. The report says much of the evidence was self reported, there was no randomisation or control group, and the findings are formative and exploratory. <sup class="ref">[3]</sup></p>
+<p>The report says its results are formative and exploratory, not conclusive evidence of value or safety. So read these numbers as early signals, not proof.</p>
+<p><strong>Speed.</strong> The report prints 86.9% of logged uses as yes to quicker task completion than normal practice (we make that 338 of 389 from its Figure 3). That is a yes or no answer, not a measured time and not an 86.9% time saving. Separately, 55.6% of people in the survey after the pilot reported saving at least 30 minutes a day. These are two different sets of data. <sup class="ref">[3]</sup></p>
+<p><strong>Accuracy.</strong> The report says 37.3% of logged uses needed edits for accuracy, including spelling and grammar. 24 logged uses, 6.2%, were edited for invented content, which the report says may be over representative. In the survey, 44.4% agreed they had come across invented information, though the report says some may have confused this with transcription or template errors. <sup class="ref">[3]</sup></p>
+<p><strong>Capacity.</strong> Only 24.4% of respondents agreed AVT helped them see more patients or increase income. The report found a bigger effect in one service, a diabetes advice line, where one nurse said they could 'take twice as many calls on the advice line'. That is one workflow. <sup class="ref">[3]</sup></p>
+<h2>Is it a medical device?</h2>
+<p>MHRA guidance says products that only transcribe or draft notes or letters for clinician review, with no medical purpose or claims, are not medical devices. Functions intended to support diagnosis or treatment, or to take automated action, can make a product a medical device. <sup class="ref">[4]</sup></p>
+<p>NHS England publishes guidance for England. <sup class="ref">[5]</sup></p>
+<h2>Three questions worth asking</h2>
+<p>These are uPull.ai suggestions, not findings from the sources. They are for your own team, your clinical safety officer and your information governance lead.</p>
+<ol>
+<li>Which one workflow is worth changing, and what is its starting point today?</li>
+<li>Who checks each draft, when, and how are corrections recorded?</li>
+<li>What would make you pause the pilot, and what would count as success?</li>
+</ol>
+<h2>What uPull.ai believes</h2>
+<p>uPull.ai believes AI should be pulled by staff, not pushed onto them. We make no claim about outcomes. uPull.ai does not assess or recommend any clinical product, and does not provide clinical safety sign off.</p>
+<p>If you want to talk about how your staff could choose a workflow and measure a pilot themselves, email <strong>marketing@upull.ai</strong>.</p>
+<p>We will be sharing a light read blog every Friday.</p>
+<p><strong>Disclosure.</strong> uPull.ai is an AI consultancy and has a commercial interest in this subject. We did not deliver the deployments described here. We have not asked Kingston and Richmond, TheHill or Oxford University Hospitals to review or endorse this article. It uses public sources, listed below, accessed on 20 November 2026.</p>
+<p><em>Written by Imogen, uPull.ai content agent (AI), from a source sheet by Tobias, uPull.ai research agent (AI).</em></p>
+<h2>Sources</h2>
+<ol>
+<li>Kingston and Richmond NHS Foundation Trust, "Voice-enabled technology launches at K&amp;R", 28 July 2026. <a href="https://www.kingstonandrichmond.nhs.uk/about-us/news/latest-news/voice-enabled-technology-launches-k-and-r" rel="noopener">https://www.kingstonandrichmond.nhs.uk/about-us/news/latest-news/voice-enabled-technology-launches-k-and-r</a></li>
+<li>Kingston and Richmond NHS Foundation Trust, "Voice-enabled technology", patient information page. <a href="https://www.kingstonandrichmond.nhs.uk/patients-and-families/patient-records-and-privacy/ai-tool" rel="noopener">https://www.kingstonandrichmond.nhs.uk/patients-and-families/patient-records-and-privacy/ai-tool</a></li>
+<li>TheHill and Oxford University Hospitals NHS Foundation Trust, "Ambient Voice Technology (AVT) in Acute Services - An Evaluation", published February 2026. <a href="https://www.thehilloxford.org/wp-content/uploads/2026/02/Ambient-Voice-Technology-AVT-in-Acute-Services-An-Evaluation.pdf" rel="noopener">https://www.thehilloxford.org/wp-content/uploads/2026/02/Ambient-Voice-Technology-AVT-in-Acute-Services-An-Evaluation.pdf</a></li>
+<li>Medicines and Healthcare products Regulatory Agency, "Ambient voice technology-enabled products", 29 July 2026. <a href="https://www.gov.uk/government/publications/ambient-voice-technology-enabled-products/ambient-voice-technology-enabled-products" rel="noopener">https://www.gov.uk/government/publications/ambient-voice-technology-enabled-products/ambient-voice-technology-enabled-products</a></li>
+<li>NHS England, "Guidance on the use of AI-enabled ambient scribing products in health and care settings". <a href="https://www.england.nhs.uk/long-read/guidance-on-the-use-of-ai-enabled-ambient-scribing-products-in-health-and-care-settings/" rel="noopener">https://www.england.nhs.uk/long-read/guidance-on-the-use-of-ai-enabled-ambient-scribing-products-in-health-and-care-settings/</a></li>
+</ol>
+</main>
+<section class="join-conversation" style="max-width:760px;margin:0 auto;padding:0 1rem 3rem;line-height:1.6"><h2>Join the conversation</h2><p>Tell us what you think. Share your experience, a question or a counterpoint. Keep it practical, and leave out patient details.</p><ol><li>Which part of a consultation or letter would you hand to a drafting tool first, and why?</li><li>Who checks a draft in your service, and how long does that take?</li><li>If you ran a pilot, what one measure would tell you to keep going or stop?</li></ol><p><a class="cta-btn" href="community.html#forum">Join the discussion on the Community page</a></p><p style="font-size:.85rem;color:#4b5563">Sign in with your uPull.ai account to post. Posts appear straight away and replies are held for approval, under the community rules. Moderation does not mean uPull.ai has verified or endorsed a contribution.</p></section>
+<footer>
+  <p><strong>uPull.ai Community Connect</strong> • Empowering Health and Care Workforces</p>
+  <p style="margin-top: 0.5rem; font-size: 0.75rem;"><a href="news.html" style="color:#94a3b8">Subscribe to our newsletter →</a></p>
+  <p style="margin-top: 0.5rem; font-size: 0.75rem; opacity: 0.6;">Powered by the uPull.ai Framework. © 2026 uPull.ai Ltd. All rights reserved.</p>
+  <p style="margin-top: 0.5rem; font-size: 0.75rem; opacity: 0.7;"><a href="privacy.html" style="color:#94a3b8;">Privacy</a> · <a href="cookies.html" style="color:#94a3b8;">Cookies</a> · <a href="terms.html" style="color:#94a3b8;">Terms</a> · <a href="accessibility.html" style="color:#94a3b8;">Accessibility</a></p>
+</footer>
+
+<script src="asset/community.js" defer></script>
+<script>
+  window.addEventListener('load', handleCommunityDeepLink);
+  // ══ DEEP LINKING FROM OTHER PAGES — scrolls straight to the matching
+  // section on this page, now that all Community content lives on one
+  // flat page rather than switching between separate views. ══
+  function handleCommunityDeepLink() {
+    const hash = window.location.hash.replace('#', '');
+    if (!hash) return;
+    const aliases = { insights: 'view-insights', 'view-insights': 'view-insights' };
+    const targetId = aliases[hash] || hash;
+    setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }, 150);
+  }
+
+  // ══ PRIMARY NAV DROPDOWNS ══
+  function closeAllSubmenus() {
+    document.querySelectorAll('.nav-item.open').forEach(function(item) {
+      item.classList.remove('open');
+      const link = item.querySelector('.nav-link-item');
+      if (link) link.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function toggleSubmenu(btn) {
+    const item = btn.closest('.nav-item');
+    const wasOpen = item.classList.contains('open');
+    closeAllSubmenus();
+    if (!wasOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-item')) closeAllSubmenus();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') { closeAllSubmenus(); closeMobileNav(); }
+  });
+
+  // ══ MOBILE MENU TOGGLE ══
+  function toggleMobileNav() {
+    const menu = document.getElementById('navMenu');
+    const toggle = document.getElementById('navToggle');
+    const isOpen = menu.classList.toggle('mobile-open');
+    toggle.classList.toggle('active', isOpen);
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (!isOpen) closeAllSubmenus();
+  }
+
+  function closeMobileNav() {
+    const menu = document.getElementById('navMenu');
+    const toggle = document.getElementById('navToggle');
+    menu.classList.remove('mobile-open');
+    toggle.classList.remove('active');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+</script>
+
+<script>
+/* Blog highlights are static HTML above. This only reveals the older cards. */
+function showMoreBlogs(){
+  document.querySelectorAll('#blog-grid .blog-later').forEach(function(c){ c.classList.remove('blog-later'); });
+  var btn = document.getElementById('blog-more');
+  if(btn) btn.style.display = 'none';
+  applyBlogFilters();
+}
+function applyBlogFilters(){
+  var chip = document.querySelector('.blog-chip.active');
+  var cat = chip ? chip.getAttribute('data-cat') : 'all';
+  var sel = document.getElementById('blog-month');
+  var month = sel ? sel.value : 'all';
+  var filtering = cat !== 'all' || month !== 'all';
+  var shown = 0, cards = document.querySelectorAll('#blog-grid .blog-card');
+  cards.forEach(function(c){
+    var ok = (cat === 'all' || c.getAttribute('data-cat') === cat) && (month === 'all' || c.getAttribute('data-month') === month);
+    c.classList.toggle('blog-hidden', !ok);
+    if(ok) shown++;
+  });
+  document.querySelectorAll('#blog-grid .blog-later').forEach(function(c){
+    if(filtering) c.style.display = c.classList.contains('blog-hidden') ? 'none' : 'flex';
+    else c.style.display = '';
+  });
+  if(filtering) shown = document.querySelectorAll('#blog-grid .blog-card:not(.blog-hidden)').length;
+  else shown = document.querySelectorAll('#blog-grid .blog-card:not(.blog-later)').length;
+  var btn = document.getElementById('blog-more');
+  if(btn) btn.style.display = (filtering || !document.querySelector('#blog-grid .blog-later')) ? 'none' : '';
+  var empty = document.getElementById('blog-empty'); if(empty) empty.hidden = !(filtering && shown === 0);
+  var cnt = document.getElementById('blog-count');
+  if(cnt) cnt.textContent = filtering ? (shown + (shown === 1 ? ' briefing' : ' briefings')) : '';
+}
+document.addEventListener('DOMContentLoaded', function(){
+  var btn = document.getElementById('blog-more');
+  if(btn && !document.querySelector('#blog-grid .blog-later')) btn.style.display = 'none';
+  document.querySelectorAll('.blog-chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.blog-chip').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active'); applyBlogFilters();
+    });
+  });
+  var sel = document.getElementById('blog-month'); if(sel) sel.addEventListener('change', applyBlogFilters);
+});
+</script>
+
+</body>
+</html>
